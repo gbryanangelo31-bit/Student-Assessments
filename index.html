@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Student Assessment</title>
+    <link rel="manifest" href="manifest.json">
+<style>
+    button {
+        margin-top: 10px;
+        background-color: blue;
+        color: white;
+    }
+</style> 
+</head>
+<body>
+<input type="text" id="studentName" placeholder="Enter student name">
+<input type="text" id="prof" placeholder="Enter Professor name">
+<input type="number" id="studentScore" placeholder="Enter student Grade">
+<button onclick="assessStudent()">Submit</button>
+<p id="result"></p>
+<script>
+    function assessStudent() {
+        const studentName = document.getElementById('studentName').value;
+        const professorName = document.getElementById('prof').value;
+        const studentScore = parseFloat(document.getElementById('studentScore').value);
+        let grade;
+        if (studentScore >= 80) {
+            grade = 'PASS'; 
+        } else {
+            grade = 'FAIL';
+        }
+        const resultText = `Student: ${studentName}, Professor: ${professorName}, Score: ${studentScore}, Grade: ${grade}`;
+        document.getElementById('result').innerText = resultText;
+    }
+    if('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('service-worker.js')
+    }
+    
+</script>
+</body>
+</html>
